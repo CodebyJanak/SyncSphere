@@ -183,6 +183,8 @@
     <Compile Include="Security\AuthenticationSettings.cs" />
     <Compile Include="Security\BearerTokenRevocationFilter.cs" />
     <Compile Include="Security\OAuthAuthorizationProvider.cs" />
+    <Compile Include="Security\RequireHttpsApiAttribute.cs" />
+    <Compile Include="Security\RequireHttpsMvcAttribute.cs" />
     <Compile Include="Security\TokenHashing.cs" />
     <Compile Include="Services\AuthenticationService.cs" />
     <Compile Include="Startup.cs" />

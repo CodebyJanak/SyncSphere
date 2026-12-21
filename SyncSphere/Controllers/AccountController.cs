@@ -5,10 +5,12 @@ using System.Web.Mvc;
 using Microsoft.Owin.Security;
 using Microsoft.Owin.Security.Cookies;
 using SyncSphere.Models.Auth;
+using SyncSphere.Security;
 using SyncSphere.Services;
 
 namespace SyncSphere.Controllers
 {
+    [RequireHttpsMvc]
     public class AccountController : Controller
     {
         [AllowAnonymous]

@@ -2,6 +2,7 @@ using System;
 using System.Data.Entity;
 using System.Data.Entity.Infrastructure;
 using System.Data.SqlClient;
+using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
 using Microsoft.AspNet.Identity;
@@ -147,13 +148,27 @@ namespace SyncSphere.Services
                     return;
                 }
 
+                var expiredTokens = await context.RevokedAccessTokens
+                    .Where(token => token.ExpiresAtUtc <= DateTime.UtcNow)
+                    .ToListAsync();
+                context.RevokedAccessTokens.RemoveRange(expiredTokens);
                 context.RevokedAccessTokens.Add(new RevokedAccessToken
                 {
                     TokenHash = tokenHash,
                     ExpiresAtUtc = expiresAtUtc
                 });
 
-                await context.SaveChangesAsync();
+                try
+                {
+                    await context.SaveChangesAsync();
+                }
+                catch (DbUpdateException exception)
+                {
+                    if (!IsUniqueConstraintViolation(exception))
+                    {
+                        throw;
+                    }
+                }
             }
         }
 

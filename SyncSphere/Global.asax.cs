@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Http;
+using System.Web.Helpers;
 using System.Web.Mvc;
 using System.Web.Optimization;
+using System.Security.Claims;
 using System.Web.Routing;
 
 namespace SyncSphere
@@ -13,6 +15,7 @@ namespace SyncSphere
     {
         protected void Application_Start()
         {
+            AntiForgeryConfig.UniqueClaimTypeIdentifier = ClaimTypes.NameIdentifier;
             AreaRegistration.RegisterAllAreas();
             GlobalConfiguration.Configure(WebApiConfig.Register);
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);

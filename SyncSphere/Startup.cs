@@ -14,6 +14,19 @@ namespace SyncSphere
     {
         public void Configuration(IAppBuilder app)
         {
+            app.Use(async (context, next) =>
+            {
+                if (!context.Request.IsSecure && context.Request.Path.StartsWithSegments(new PathString("/api/auth")))
+                {
+                    context.Response.StatusCode = 403;
+                    context.Response.ContentType = "text/plain";
+                    await context.Response.WriteAsync("HTTPS is required.");
+                    return;
+                }
+
+                await next();
+            });
+
             app.UseCookieAuthentication(new CookieAuthenticationOptions
             {
                 AuthenticationType = CookieAuthenticationDefaults.AuthenticationType,

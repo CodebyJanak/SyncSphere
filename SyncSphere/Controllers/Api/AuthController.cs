@@ -10,6 +10,7 @@ using SyncSphere.Services;
 namespace SyncSphere.Controllers.Api
 {
     [RoutePrefix("api/auth")]
+    [RequireHttpsApi]
     public class AuthController : ApiController
     {
         [AllowAnonymous]
@@ -100,6 +101,16 @@ namespace SyncSphere.Controllers.Api
                 return Unauthorized();
             }
 
+            var authorization = Request.Headers.Authorization;
+            if (authorization == null || !string.Equals(authorization.Scheme, "Bearer", StringComparison.OrdinalIgnoreCase) ||
+                string.IsNullOrWhiteSpace(authorization.Parameter))
+            {
+                return Unauthorized();
+            }
+
+            var tokenHash = TokenHashing.ComputeSha256(authorization.Parameter);
+            var expiresAtUtc = DateTime.UtcNow.Add(AuthenticationSettings.AccessTokenLifetime);
+            await AuthenticationService.RevokeTokenAsync(tokenHash, expiresAtUtc);
             return StatusCode(HttpStatusCode.NoContent);
         }
 
