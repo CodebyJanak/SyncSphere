@@ -1,0 +1,15 @@
+@{
+    ViewBag.Title = "Access denied";
+}
+
+<div class="row justify-content-center py-5">
+    <div class="col-12 col-md-8 col-lg-6 text-center">
+        <div class="card shadow-sm">
+            <div class="card-body p-5">
+                <h1 class="h3">Access denied</h1>
+                <p class="text-secondary">You do not have permission to view this page.</p>
+                @Html.ActionLink("Return home", "Index", "Home", null, new { @class = "btn btn-primary" })
+            </div>
+        </div>
+    </div>
+</div>

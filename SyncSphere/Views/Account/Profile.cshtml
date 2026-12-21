@@ -1,0 +1,25 @@
+@model SyncSphere.Models.Auth.UserResponseDto
+@{
+    ViewBag.Title = "My profile";
+}
+
+<div class="row justify-content-center py-5">
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4 p-md-5">
+                <h1 class="h3 mb-4">My profile</h1>
+                <dl class="row mb-4">
+                    <dt class="col-sm-4">Full name</dt>
+                    <dd class="col-sm-8">@Model.FullName</dd>
+                    <dt class="col-sm-4">Email</dt>
+                    <dd class="col-sm-8">@Model.Email</dd>
+                    <dt class="col-sm-4">Role</dt>
+                    <dd class="col-sm-8">@Model.Role</dd>
+                    <dt class="col-sm-4">Member since (UTC)</dt>
+                    <dd class="col-sm-8">@Model.CreatedAt.ToString("yyyy-MM-dd HH:mm")</dd>
+                </dl>
+                @Html.ActionLink("Change password", "ChangePassword", "Account", null, new { @class = "btn btn-outline-primary" })
+            </div>
+        </div>
+    </div>
+</div>

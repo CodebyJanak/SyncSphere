@@ -29,6 +29,7 @@ namespace SyncSphere.Data
         public DbSet<Issue> Issues { get; set; }
         public DbSet<IssueComment> IssueComments { get; set; }
         public DbSet<ActivityLog> ActivityLogs { get; set; }
+        public DbSet<RevokedAccessToken> RevokedAccessTokens { get; set; }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
