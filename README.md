@@ -2,8 +2,6 @@
 
 **A Auhtentication page work with C#, ASP.NET MVC and Web APIs.**
 
-[GitHub Repository](https://github.com/CodebyJanak/SyncSphere)
-
 ---
 
 ## Why I started this project
