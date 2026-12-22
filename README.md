@@ -70,31 +70,31 @@ These screenshots are from my local development environment.
 
 Users can create an employee account by providing their name, email and password.
 
-![SyncSphere Registration](docs/screenshots/register.png)
+![SyncSphere Registration](docs/register.png)
 
 ### 2. Sign page
 
 Existing users can sign in using their registered email and password.
 
-![SyncSphere Login](docs/screenshots/login.png)
+![SyncSphere Login](docs/login.png)
 
 ### 3. Invalid login
 
 The application displays a validation message when the supplied credentials are incorrect.
 
-![Invalid Login](docs/screenshots/invalid-login.png)
+![Invalid Login](docs/invalid-login.png)
 
 ### 4. User profile
 
 After signing in, users can view their account information, including their name, email, role and membership date.
 
-![User Profile](docs/screenshots/profile.png)
+![User Profile](docs/profile.png)
 
 ### 5. Database
 
 SyncSphereDB contains the application's database tables, including users, roles, teams, tasks, conversations and related entities.
 
-![SQL Server Database](docs/screenshots/database.png)
+![SQL Server Database](docs/database.png)
 
 ## Technology stack
 
